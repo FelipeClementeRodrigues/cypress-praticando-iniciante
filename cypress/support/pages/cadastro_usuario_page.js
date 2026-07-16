@@ -31,7 +31,7 @@ export default {
     },
 
     preenchaSenha(senha) {
-        cy.get('#passwordX')
+        cy.get('#password')
             .type(senha)
     }, 
 
