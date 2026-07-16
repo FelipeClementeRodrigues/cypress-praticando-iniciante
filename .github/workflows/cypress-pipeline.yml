@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Instalar dependencias do projeto
-        uses: npm install  
+        run: npm install  
 
       # execução e configuração do projeto
       - name: Run tests
