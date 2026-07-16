@@ -1,0 +1,29 @@
+# nome da pipeline
+name: Run Basic Testes
+
+# em que momento será executada
+on: 
+  pull_request:
+    branches: [master] 
+
+jobs:
+  # o que será feito nessa pipeline
+  # só teremos um job: rodar os testes
+  cypress-run: 
+    # máquina que será executado
+    runs-on: ubuntu-latest
+
+    # passo a passo para rodar os testes
+    steps:
+      # clone do projeto
+      - name: Checkout/Clone do projeto
+        uses: actions/checkout@v7
+
+      # execução e configuração do projeto
+      - name: Run tests
+        uses: cypress-io/github-action@v7  
+        with: 
+          record: true
+        env:
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}    
+
