@@ -27,3 +27,11 @@ jobs:
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}    
 
+      # upload do relatório do mocha      
+      - name: upload relatório
+        uses: actions/upload-artifact@v7
+        with:
+          name: Relatorio
+          path: cypress/reports/html
+
+
